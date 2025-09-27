@@ -1,0 +1,42 @@
+﻿@page
+@model Lesson4Part3Task1.Pages.BooksFolder.DeleteModel
+@{
+}
+
+<h2>Видалити книгу</h2>
+
+<h3>Ви впевнені, що хочете видалити цю книгу?</h3>
+
+<div>
+    <dl>
+        <dt>Назва</dt>
+        <dd>@Model.Book.Title</dd>
+
+        <dt>ISBN</dt>
+        <dd>@Model.Book.ISBN</dd>
+
+        <dt>Рік публікації</dt>
+        <dd>@Model.Book.PublishYear</dd>
+
+        <dt>Автор</dt>
+        <dd>@Model.Book.Author.FirstName @Model.Book.Author.LastName</dd>
+
+        <dt>Жанри</dt>
+        <dd>
+            @if (Model.Book.BookGenres != null && Model.Book.BookGenres.Any())
+            {
+                @string.Join(", ", Model.Book.BookGenres.Select(bg => bg.Genre.Name))
+            }
+            else
+            {
+                <span>Немає жанрів</span>
+            }
+        </dd>
+    </dl>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Book.Id" />
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-page="./Index" class="btn btn-secondary">Скасувати</a>
+</form>

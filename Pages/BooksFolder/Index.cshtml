@@ -1,0 +1,36 @@
+﻿@page
+@model Lesson4Part3Task1.Pages.BooksFolder.IndexModel
+@{
+}
+
+<h2>Books</h2>
+
+<p><a asp-page="Create">Add new Book</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genres</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model.Books)
+        {
+            <tr>
+                <td>@book.Title (@book.PublishYear)</td>
+                <td>@book.Author.FirstName @book.Author.LastName</td>
+                <td>
+                    @string.Join(", ", book.BookGenres.Select(bg => bg.Genre.Name))
+                </td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@book.Id">Edit</a> |
+                    <a asp-page="Details" asp-route-id="@book.Id">Details</a> |
+                    <a asp-page="Delete" asp-route-id="@book.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

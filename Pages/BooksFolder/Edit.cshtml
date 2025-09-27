@@ -1,0 +1,44 @@
+﻿@page
+@model Lesson4Part3Task1.Pages.BooksFolder.EditModel
+@{
+}
+
+<h2>Редагувати книгу</h2>
+
+<form method="post">
+    <div>
+        <label asp-for="Book.Title"></label>
+        <input asp-for="Book.Title" />
+        <span asp-validation-for="Book.Title"></span>
+    </div>
+
+    <div>
+        <label asp-for="Book.ISBN"></label>
+        <input asp-for="Book.ISBN" />
+        <span asp-validation-for="Book.ISBN"></span>
+    </div>
+
+    <div>
+        <label asp-for="Book.PublishYear"></label>
+        <input asp-for="Book.PublishYear" />
+        <span asp-validation-for="Book.PublishYear"></span>
+    </div>
+
+    <div>
+        <label>Автор</label>
+        <select asp-for="Book.AuthorId" asp-items="Model.Authors"></select>
+        <span asp-validation-for="Book.AuthorId"></span>
+    </div>
+
+    <div>
+        <label>Жанри</label>
+        <select asp-for="SelectedGenres" asp-items="Model.Genres" multiple></select>
+    </div>
+
+    <button type="submit">Зберегти</button>
+    <a asp-page="./Index">Скасувати</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

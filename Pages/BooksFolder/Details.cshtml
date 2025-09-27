@@ -1,0 +1,19 @@
+﻿@page
+@model Lesson4Part3Task1.Pages.BooksFolder.DetailsModel
+@{
+}
+
+<h2>@Model.Book.Title</h2>
+<p><b>ISBN:</b> @Model.Book.ISBN</p>
+<p><b>Publish Year:</b> @Model.Book.PublishYear</p>
+<p><b>Author:</b> @Model.Book.Author.FirstName @Model.Book.Author.LastName</p>
+
+<h4>Genres:</h4>
+<ul>
+    @foreach (var g in Model.Book.BookGenres)
+    {
+        <li>@g.Genre.Name</li>
+    }
+</ul>
+
+<a asp-page="./Index">Back</a>
